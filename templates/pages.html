@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Pages</h1><div class="card"><ul>
+{% for page in pages %}<li><a href="/pages/{{ page.slug }}/">{{ page.title }}</a></li>
+{% empty %}<li class="muted">No pages yet.</li>{% endfor %}
+</ul></div>
+{% endblock %}

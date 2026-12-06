@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Journal</h1><p class="muted">Notes, tutorials and build logs.</p></div>
+<a class="btn primary" href="/posts/new/">New post</a></div>
+<p class="muted">Tags: <a href="/">all</a>
+{% for tag in tags %} - <a href="/?tag={{ tag.slug }}">{{ tag.name }}</a>{% endfor %}</p>
+{% for post in posts %}
+<div class="card"><h2><a href="/posts/{{ post.slug }}/">{{ post.title }}</a></h2>
+<p class="muted">{{ post.created }} - {% for tag in post.tags.all %}{{ tag.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+<p>{{ post.body|truncatechars:180 }}</p>
+<a class="btn" href="/posts/{{ post.slug }}/">Read</a>
+<a class="btn" href="/posts/{{ post.pk }}/publish/">{% if post.status == "published" %}Unpublish{% else %}Publish{% endif %}</a></div>
+{% empty %}<div class="card"><p class="muted">No published posts yet. Run <code>python manage.py seed</code>.</p></div>{% endfor %}
+{% endblock %}

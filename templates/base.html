@@ -1,0 +1,12 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Open Source CMS{% endblock %}</title><link rel="stylesheet" href="{% static 'style.css' %}"></head>
+<body>
+<header class="top"><a class="brand" href="/">Open Source CMS</a><nav><a href="/">Posts</a><a href="/pages/">Pages</a><a href="/posts/new/">New post</a>
+</nav></header>
+<main class="wrap">
+{% for message in messages %}<div class="flash {{ message.tags }}">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}</main>
+<footer>Built by <a href="https://github.com/Manzi-ol">Manzi</a> - Project #97, 100 Projects Roadmap</footer>
+</body></html>
